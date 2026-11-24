@@ -1,6 +1,8 @@
 'use client'
 
+import { Icon } from './icon'
 import { useLang } from './lang'
+import { MapEmbed } from './map-embed'
 
 const services = [
   { en: 'Website', el: 'Ιστοσελίδα' }, { en: 'E-shop', el: 'E-shop' }, { en: 'QR Menu', el: 'QR Menu' },
@@ -25,7 +27,7 @@ export function Contact() {
       <div className="cta reveal" style={{ marginBottom: '5rem' }}>
         <h2>{t({ en: 'Have a project in mind?', el: 'Έχεις ένα έργο στο μυαλό σου;' })} <span className="grad-text">{t({ en: "Let's build it.", el: 'Ας το φτιάξουμε.' })}</span></h2>
         <p>{t({ en: 'Tell me about your idea and get a free, no-obligation quote.', el: 'Πες μου την ιδέα σου και πάρε δωρεάν προσφορά, χωρίς καμία δέσμευση.' })}</p>
-        <a href="#contact-form" className="btn btn-primary"><i className="fa-solid fa-paper-plane" /> {t({ en: 'Start a project', el: 'Ξεκίνα ένα έργο' })}</a>
+        <a href="#contact-form" className="btn btn-primary"><Icon c="fa-solid fa-paper-plane" /> {t({ en: 'Start a project', el: 'Ξεκίνα ένα έργο' })}</a>
       </div>
       <div className="section-head reveal">
         <span className="eyebrow">{t({ en: 'Contact', el: 'Επικοινωνία' })}</span>
@@ -46,25 +48,23 @@ export function Contact() {
           </select>
           <label className="sr-only" htmlFor="message">{t({ en: 'Message', el: 'Μήνυμα' })}</label>
           <textarea id="message" name="message" rows={5} placeholder={t({ en: 'Your message...', el: 'Το μήνυμά σου...' })} required />
-          <button type="submit" className="btn btn-primary">{t({ en: 'Send Message', el: 'Αποστολή' })} <i className="fa-solid fa-arrow-right" /></button>
+          <button type="submit" className="btn btn-primary">{t({ en: 'Send Message', el: 'Αποστολή' })} <Icon c="fa-solid fa-arrow-right" /></button>
         </form>
         <div className="contact-side reveal">
-          <div className="contact-item"><i className="fa-solid fa-location-dot grad-text" /><div><h4>{t({ en: 'Location', el: 'Τοποθεσία' })}</h4><p>{t({ en: 'Thessaloniki, Greece', el: 'Θεσσαλονίκη, Ελλάδα' })}</p></div></div>
-          <a className="contact-item" href="mailto:bill-drakos@hotmail.com"><i className="fa-solid fa-envelope grad-text" /><div><h4>Email</h4><p>bill-drakos@hotmail.com</p></div></a>
+          <div className="contact-item"><Icon c="fa-solid fa-location-dot grad-text" /><div><h4>{t({ en: 'Location', el: 'Τοποθεσία' })}</h4><p>{t({ en: 'Thessaloniki, Greece', el: 'Θεσσαλονίκη, Ελλάδα' })}</p></div></div>
+          <a className="contact-item" href="mailto:bill-drakos@hotmail.com"><Icon c="fa-solid fa-envelope grad-text" /><div><h4>Email</h4><p>bill-drakos@hotmail.com</p></div></a>
           <div className="contact-item">
-            <i className="fa-solid fa-hashtag grad-text" />
+            <Icon c="fa-solid fa-hashtag grad-text" />
             <div>
               <h4>Social Media</h4>
               <div className="socials">
                 {socials.map((s) => (
-                  <a key={s.label} href={s.href} target="_blank" rel="noopener noreferrer" className="social-sq" aria-label={s.label}><i className={s.icon} /></a>
+                  <a key={s.label} href={s.href} target="_blank" rel="noopener noreferrer" className="social-sq" aria-label={s.label}><Icon c={s.icon} /></a>
                 ))}
               </div>
             </div>
           </div>
-          <div className="map-wrap">
-            <iframe title="Map of Thessaloniki" loading="lazy" allowFullScreen src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d193946.0304603417!2d22.81232491640625!3d40.6389146!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x14a838f41428e0ed%3A0x9bae715b8d574a9!2sThessaloniki!5e0!3m2!1sen!2sgr!4v1715850000000!5m2!1sen!2sgr" />
-          </div>
+          <MapEmbed />
         </div>
       </div>
     </section>

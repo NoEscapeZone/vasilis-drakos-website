@@ -1,6 +1,8 @@
 'use client'
 
+import Image from 'next/image'
 import { useEffect, useState } from 'react'
+import { Icon } from './icon'
 import { LangSwitch, useLang, type Tr } from './lang'
 
 const links: { href: string; label: Tr }[] = [
@@ -30,6 +32,16 @@ export function Navbar() {
     return () => io.disconnect()
   }, [])
 
+  useEffect(() => {
+    document.body.style.overflow = open ? 'hidden' : ''
+    const onKey = (e: KeyboardEvent) => e.key === 'Escape' && setOpen(false)
+    window.addEventListener('keydown', onKey)
+    return () => {
+      document.body.style.overflow = ''
+      window.removeEventListener('keydown', onKey)
+    }
+  }, [open])
+
   function toggleTheme() {
     const next = !light
     setLight(next)
@@ -40,7 +52,7 @@ export function Navbar() {
   return (
     <nav className="nav" aria-label="Main">
       <a href="#home" aria-label="Vasilis Drakos - Home">
-        <img src="/logo-transparent.png" alt="Vasilis Drakos Software Solutions" className="nav-logo" />
+        <Image src="/logo.webp" alt="Vasilis Drakos Software Solutions" width={640} height={307} priority sizes="120px" className="nav-logo" />
       </a>
       <div className="nav-right">
         <ul className={`nav-links ${open ? 'open' : ''}`}>
@@ -54,10 +66,10 @@ export function Navbar() {
         </ul>
         <LangSwitch />
         <button className="icon-btn" onClick={toggleTheme} aria-label="Toggle theme">
-          <i className={`fa-solid ${light ? 'fa-sun' : 'fa-moon'}`} style={{ color: light ? '#f59e0b' : undefined }} />
+          <Icon c={light ? 'fa-sun' : 'fa-moon'} className={light ? 'sun' : ''} />
         </button>
         <button className="icon-btn burger" onClick={() => setOpen(!open)} aria-label="Toggle menu" aria-expanded={open}>
-          <i className={`fa-solid ${open ? 'fa-xmark' : 'fa-bars'}`} />
+          <Icon c={open ? 'fa-xmark' : 'fa-bars'} />
         </button>
       </div>
     </nav>

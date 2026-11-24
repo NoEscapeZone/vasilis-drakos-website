@@ -1,12 +1,13 @@
 'use client'
 
+import { Icon } from './icon'
 import { useLang } from './lang'
 
 export function Hero() {
   const { t } = useLang()
   return (
     <section className="hero" id="home">
-      <div className="reveal">
+      <div className="hero-in">
         <span className="badge">
           <span className="dot-live" /> {t({ en: 'Available for new projects', el: 'Διαθέσιμος για νέα έργα' })}
         </span>
@@ -23,10 +24,10 @@ export function Hero() {
         </p>
         <div className="hero-cta">
           <a href="#services" className="btn btn-primary">
-            <i className="fa-solid fa-code" /> {t({ en: 'Explore Services', el: 'Δες τις Υπηρεσίες' })}
+            <Icon c="fa-solid fa-code" /> {t({ en: 'Explore Services', el: 'Δες τις Υπηρεσίες' })}
           </a>
           <a href="#contact" className="btn btn-outline">
-            <i className="fa-solid fa-paper-plane" /> {t({ en: 'Get a free quote', el: 'Ζήτα δωρεάν προσφορά' })}
+            <Icon c="fa-solid fa-paper-plane" /> {t({ en: 'Get a free quote', el: 'Ζήτα δωρεάν προσφορά' })}
           </a>
         </div>
         <div className="hero-stats">
@@ -35,7 +36,7 @@ export function Hero() {
           <div className="stat"><strong className="grad-text">24h</strong><span>{t({ en: 'Reply time', el: 'Χρόνος απάντησης' })}</span></div>
         </div>
       </div>
-      <div className="hero-visual reveal">
+      <div className="hero-visual hero-in hero-in-2">
         <div className="code-card" aria-hidden="true">
           <div className="code-bar"><i /><i /><i /><span>vasilis.config.ts</span></div>
           <pre className="code-body" style={{ margin: 0 }}>

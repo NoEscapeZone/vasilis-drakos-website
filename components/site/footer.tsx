@@ -1,5 +1,6 @@
 'use client'
 
+import Image from 'next/image'
 import { useLang } from './lang'
 
 export function Footer() {
@@ -7,7 +8,7 @@ export function Footer() {
   return (
     <footer className="footer">
       <div className="footer-top">
-        <img src="/logo-transparent.png" alt="Vasilis Drakos" className="footer-logo" />
+        <Image src="/logo.webp" alt="Vasilis Drakos" width={640} height={307} sizes="150px" className="footer-logo" />
         <nav className="footer-links" aria-label="Footer">
           <a href="#about">{t({ en: 'About', el: 'Σχετικά' })}</a>
           <a href="#services">{t({ en: 'Services', el: 'Υπηρεσίες' })}</a>

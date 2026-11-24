@@ -1,5 +1,7 @@
 'use client'
 
+import Image from 'next/image'
+import { Icon } from './icon'
 import { useLang, type Tr } from './lang'
 
 const u = (id: string) => `https://images.unsplash.com/${id}?auto=format&fit=crop&q=80&w=800`
@@ -58,15 +60,15 @@ export function Services() {
         {services.map((s) => (
           <article key={s.title.en} className="card reveal">
             {s.isNew && <span className="tag-new">{t({ en: 'NEW', el: 'ΝΕΟ' })}</span>}
-            <div className="card-img"><img src={u(s.img)} alt={t(s.title)} loading="lazy" /></div>
+            <div className="card-img"><Image src={u(s.img)} alt={t(s.title)} fill sizes="(max-width: 700px) 100vw, (max-width: 1100px) 50vw, 33vw" /></div>
             <div className="card-icon"><i className={`fa-solid ${s.icon}`} /></div>
             <div className="card-body">
               <h3>{t(s.title)}</h3>
               <p>{t(s.text)}</p>
               <ul className="card-list">
-                {s.points.map((p) => (<li key={p.en}><i className="fa-solid fa-check" />{t(p)}</li>))}
+                {s.points.map((p) => (<li key={p.en}><Icon c="fa-solid fa-check" />{t(p)}</li>))}
               </ul>
-              <a href="#contact" className="learn-more grad-text">{t({ en: 'Learn More', el: 'Περισσότερα' })} <i className="fa-solid fa-arrow-right" /></a>
+              <a href="#contact" className="learn-more grad-text">{t({ en: 'Learn More', el: 'Περισσότερα' })} <Icon c="fa-solid fa-arrow-right" /></a>
             </div>
           </article>
         ))}

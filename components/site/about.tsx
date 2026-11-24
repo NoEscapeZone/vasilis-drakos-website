@@ -1,5 +1,7 @@
 'use client'
 
+import Image from 'next/image'
+import { Icon } from './icon'
 import { useLang } from './lang'
 
 const platforms = [
@@ -19,7 +21,7 @@ export function About() {
       </div>
       <div className="about">
         <div className="about-photo reveal">
-          <img src="/profile.png" alt={t({ en: 'Portrait of Vasilis Drakos', el: 'Πορτρέτο του Βασίλη Δράκου' })} />
+          <Image src="/profile.webp" alt={t({ en: 'Portrait of Vasilis Drakos, web developer in Thessaloniki', el: 'Πορτρέτο του Βασίλη Δράκου, web developer στη Θεσσαλονίκη' })} width={900} height={989} sizes="(max-width: 900px) 80vw, 380px" />
         </div>
         <div className="about-text reveal">
           <p>
@@ -35,10 +37,10 @@ export function About() {
             })}
           </p>
           <div className="chips">
-            <span className="chip"><i className="fa-solid fa-location-dot" /> {t({ en: 'Thessaloniki, GR', el: 'Θεσσαλονίκη, GR' })}</span>
-            <span className="chip"><i className="fa-solid fa-graduation-cap" /> {t({ en: 'IHU Student', el: 'Φοιτητής ΔΙΠΑΕ' })}</span>
-            <span className="chip"><i className="fa-solid fa-language" /> {t({ en: 'Greek / English', el: 'Ελληνικά / Αγγλικά' })}</span>
-            <span className="chip"><i className="fa-solid fa-bolt" /> {t({ en: 'Fast delivery', el: 'Γρήγορη παράδοση' })}</span>
+            <span className="chip"><Icon c="fa-solid fa-location-dot" /> {t({ en: 'Thessaloniki, GR', el: 'Θεσσαλονίκη, GR' })}</span>
+            <span className="chip"><Icon c="fa-solid fa-graduation-cap" /> {t({ en: 'IHU Student', el: 'Φοιτητής ΔΙΠΑΕ' })}</span>
+            <span className="chip"><Icon c="fa-solid fa-language" /> {t({ en: 'Greek / English', el: 'Ελληνικά / Αγγλικά' })}</span>
+            <span className="chip"><Icon c="fa-solid fa-bolt" /> {t({ en: 'Fast delivery', el: 'Γρήγορη παράδοση' })}</span>
           </div>
           <div className="platform-grid">
             {platforms.map((p) => (
