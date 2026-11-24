@@ -10,7 +10,7 @@ const font = Manrope({ subsets: ['latin', 'greek'], display: 'swap' })
 export const metadata: Metadata = {
   title: 'Vasilis Drakos | Web Developer in Thessaloniki',
   description: 'Websites, e-shops, QR menus, reservation systems, web apps and custom projects by Vasilis Drakos, web developer in Thessaloniki, Greece.',
-  icons: { icon: '/mainlogo2.png' },
+  icons: { icon: '/logo-transparent.png' },
 }
 
 export const viewport: Viewport = {

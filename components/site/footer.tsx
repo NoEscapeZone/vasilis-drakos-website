@@ -7,7 +7,7 @@ export function Footer() {
   return (
     <footer className="footer">
       <div className="footer-top">
-        <img src="/mainlogo2.png" alt="Vasilis Drakos" className="footer-logo" />
+        <img src="/logo-transparent.png" alt="Vasilis Drakos" className="footer-logo" />
         <nav className="footer-links" aria-label="Footer">
           <a href="#about">{t({ en: 'About', el: 'Σχετικά' })}</a>
           <a href="#services">{t({ en: 'Services', el: 'Υπηρεσίες' })}</a>

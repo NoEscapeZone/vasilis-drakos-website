@@ -40,7 +40,7 @@ export function Navbar() {
   return (
     <nav className="nav" aria-label="Main">
       <a href="#home" aria-label="Vasilis Drakos - Home">
-        <img src="/mainlogo2.png" alt="Vasilis Drakos Software Solutions" className="nav-logo" />
+        <img src="/logo-transparent.png" alt="Vasilis Drakos Software Solutions" className="nav-logo" />
       </a>
       <div className="nav-right">
         <ul className={`nav-links ${open ? 'open' : ''}`}>
