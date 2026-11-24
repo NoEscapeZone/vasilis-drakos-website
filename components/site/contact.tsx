@@ -1,3 +1,16 @@
+'use client'
+
+import { useLang } from './lang'
+
+const services = [
+  { en: 'Website', el: 'Ιστοσελίδα' }, { en: 'E-shop', el: 'E-shop' }, { en: 'QR Menu', el: 'QR Menu' },
+  { en: 'Reservation system', el: 'Σύστημα κρατήσεων' }, { en: 'Cloud services', el: 'Υπηρεσίες Cloud' },
+  { en: 'Landing page', el: 'Landing page' }, { en: 'Web app / Dashboard', el: 'Web app / Dashboard' },
+  { en: 'UI/UX design', el: 'UI/UX design' }, { en: 'SEO & performance', el: 'SEO & απόδοση' },
+  { en: 'AI & automation', el: 'AI & αυτοματισμοί' }, { en: 'Maintenance & support', el: 'Συντήρηση & υποστήριξη' },
+  { en: 'Custom project', el: 'Custom project' },
+]
+
 const socials = [
   { href: 'https://instagram.com/vasilhs_drak', icon: 'fa-brands fa-instagram', label: 'Instagram' },
   { href: 'https://facebook.com/vasilhs.drakos', icon: 'fa-brands fa-facebook-f', label: 'Facebook' },
@@ -6,36 +19,37 @@ const socials = [
 ]
 
 export function Contact() {
+  const { t } = useLang()
   return (
     <section className="section section-alt" id="contact">
       <div className="cta reveal" style={{ marginBottom: '5rem' }}>
-        <h2>Have a project in mind? <span className="grad-text">Let&apos;s build it.</span></h2>
-        <p>Tell me about your idea and get a free, no-obligation quote.</p>
-        <a href="#contact-form" className="btn btn-primary"><i className="fa-solid fa-paper-plane" /> Start a project</a>
+        <h2>{t({ en: 'Have a project in mind?', el: 'Έχεις ένα έργο στο μυαλό σου;' })} <span className="grad-text">{t({ en: "Let's build it.", el: 'Ας το φτιάξουμε.' })}</span></h2>
+        <p>{t({ en: 'Tell me about your idea and get a free, no-obligation quote.', el: 'Πες μου την ιδέα σου και πάρε δωρεάν προσφορά, χωρίς καμία δέσμευση.' })}</p>
+        <a href="#contact-form" className="btn btn-primary"><i className="fa-solid fa-paper-plane" /> {t({ en: 'Start a project', el: 'Ξεκίνα ένα έργο' })}</a>
       </div>
       <div className="section-head reveal">
-        <span className="eyebrow">Contact</span>
-        <h2 className="section-title">Let&apos;s <span className="grad-text">Connect</span></h2>
+        <span className="eyebrow">{t({ en: 'Contact', el: 'Επικοινωνία' })}</span>
+        <h2 className="section-title">{t({ en: "Let's", el: 'Ας' })} <span className="grad-text">{t({ en: 'Connect', el: 'Μιλήσουμε' })}</span></h2>
       </div>
       <div className="contact">
         <form id="contact-form" className="contact-form reveal" action="https://formsubmit.co/bill-drakos@hotmail.com" method="POST">
-          <label className="sr-only" htmlFor="name">Name</label>
-          <input id="name" type="text" name="name" placeholder="Name" required />
+          <label className="sr-only" htmlFor="name">{t({ en: 'Name', el: 'Όνομα' })}</label>
+          <input id="name" type="text" name="name" placeholder={t({ en: 'Name', el: 'Όνομα' })} required />
           <label className="sr-only" htmlFor="email">Email</label>
           <input id="email" type="email" name="email" placeholder="Email" required />
-          <label className="sr-only" htmlFor="service">Service</label>
+          <label className="sr-only" htmlFor="service">{t({ en: 'Service', el: 'Υπηρεσία' })}</label>
           <select id="service" name="service" defaultValue="">
-            <option value="" disabled>What do you need?</option>
-            {['Website', 'E-shop', 'QR Menu', 'Reservation system', 'Cloud services', 'Landing page', 'Web app / Dashboard', 'UI/UX design', 'SEO & performance', 'AI & automation', 'Maintenance & support', 'Custom project'].map((o) => (
-              <option key={o} value={o}>{o}</option>
+            <option value="" disabled>{t({ en: 'What do you need?', el: 'Τι χρειάζεσαι;' })}</option>
+            {services.map((o) => (
+              <option key={o.en} value={o.en}>{t(o)}</option>
             ))}
           </select>
-          <label className="sr-only" htmlFor="message">Message</label>
-          <textarea id="message" name="message" rows={5} placeholder="Your message..." required />
-          <button type="submit" className="btn btn-primary">Send Message <i className="fa-solid fa-arrow-right" /></button>
+          <label className="sr-only" htmlFor="message">{t({ en: 'Message', el: 'Μήνυμα' })}</label>
+          <textarea id="message" name="message" rows={5} placeholder={t({ en: 'Your message...', el: 'Το μήνυμά σου...' })} required />
+          <button type="submit" className="btn btn-primary">{t({ en: 'Send Message', el: 'Αποστολή' })} <i className="fa-solid fa-arrow-right" /></button>
         </form>
         <div className="contact-side reveal">
-          <div className="contact-item"><i className="fa-solid fa-location-dot grad-text" /><div><h4>Location</h4><p>Thessaloniki, Greece</p></div></div>
+          <div className="contact-item"><i className="fa-solid fa-location-dot grad-text" /><div><h4>{t({ en: 'Location', el: 'Τοποθεσία' })}</h4><p>{t({ en: 'Thessaloniki, Greece', el: 'Θεσσαλονίκη, Ελλάδα' })}</p></div></div>
           <a className="contact-item" href="mailto:bill-drakos@hotmail.com"><i className="fa-solid fa-envelope grad-text" /><div><h4>Email</h4><p>bill-drakos@hotmail.com</p></div></a>
           <div className="contact-item">
             <i className="fa-solid fa-hashtag grad-text" />

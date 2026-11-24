@@ -1,10 +1,11 @@
 import { Analytics } from '@vercel/analytics/next'
 import type { Metadata, Viewport } from 'next'
-import { Plus_Jakarta_Sans } from 'next/font/google'
+import { Manrope } from 'next/font/google'
 import './globals.css'
 import './site.css'
+import { LangProvider } from '@/components/site/lang'
 
-const font = Plus_Jakarta_Sans({ subsets: ['latin', 'latin-ext'], display: 'swap' })
+const font = Manrope({ subsets: ['latin', 'greek'], display: 'swap' })
 
 export const metadata: Metadata = {
   title: 'Vasilis Drakos | Web Developer in Thessaloniki',
@@ -28,7 +29,7 @@ export default function RootLayout({
         <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
       </head>
       <body className={`site antialiased ${font.className}`}>
-        {children}
+        <LangProvider>{children}</LangProvider>
         {process.env.NODE_ENV === 'production' && <Analytics />}
       </body>
     </html>

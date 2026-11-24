@@ -1,31 +1,38 @@
+'use client'
+
+import { useLang } from './lang'
+
 export function Hero() {
+  const { t } = useLang()
   return (
     <section className="hero" id="home">
       <div className="reveal">
         <span className="badge">
-          <span className="dot-live" /> Available for new projects
+          <span className="dot-live" /> {t({ en: 'Available for new projects', el: 'Διαθέσιμος για νέα έργα' })}
         </span>
         <h1>
-          Hi, I&apos;m <span className="grad-text">Vasilis Drakos</span>
+          {t({ en: "Hi, I'm", el: 'Γεια, είμαι ο' })} <span className="grad-text">Vasilis Drakos</span>
           <br />
-          I build the web.
+          {t({ en: 'I build the web.', el: 'Χτίζω το διαδίκτυο.' })}
         </h1>
         <p className="hero-lead">
-          Web Developer based in Thessaloniki. Transforming complex ideas into high-performance, beautifully designed
-          digital experiences for businesses and people.
+          {t({
+            en: 'Web Developer based in Thessaloniki. Transforming complex ideas into high-performance, beautifully designed digital experiences for businesses and people.',
+            el: 'Web Developer από τη Θεσσαλονίκη. Μετατρέπω σύνθετες ιδέες σε γρήγορες και όμορφα σχεδιασμένες ψηφιακές εμπειρίες για επιχειρήσεις και ανθρώπους.',
+          })}
         </p>
         <div className="hero-cta">
           <a href="#services" className="btn btn-primary">
-            <i className="fa-solid fa-code" /> Explore Services
+            <i className="fa-solid fa-code" /> {t({ en: 'Explore Services', el: 'Δες τις Υπηρεσίες' })}
           </a>
           <a href="#contact" className="btn btn-outline">
-            <i className="fa-solid fa-paper-plane" /> Get a free quote
+            <i className="fa-solid fa-paper-plane" /> {t({ en: 'Get a free quote', el: 'Ζήτα δωρεάν προσφορά' })}
           </a>
         </div>
         <div className="hero-stats">
-          <div className="stat"><strong className="grad-text">9+</strong><span>Service types</span></div>
-          <div className="stat"><strong className="grad-text">100%</strong><span>Custom built</span></div>
-          <div className="stat"><strong className="grad-text">24h</strong><span>Reply time</span></div>
+          <div className="stat"><strong className="grad-text">9+</strong><span>{t({ en: 'Service types', el: 'Είδη υπηρεσιών' })}</span></div>
+          <div className="stat"><strong className="grad-text">100%</strong><span>{t({ en: 'Custom built', el: 'Φτιαγμένο στα μέτρα σου' })}</span></div>
+          <div className="stat"><strong className="grad-text">24h</strong><span>{t({ en: 'Reply time', el: 'Χρόνος απάντησης' })}</span></div>
         </div>
       </div>
       <div className="hero-visual reveal">

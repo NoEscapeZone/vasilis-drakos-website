@@ -1,18 +1,20 @@
 'use client'
 
 import { useEffect, useState } from 'react'
+import { LangSwitch, useLang, type Tr } from './lang'
 
-const links = [
-  { href: '#home', label: 'Home' },
-  { href: '#about', label: 'About' },
-  { href: '#services', label: 'Services' },
-  { href: '#process', label: 'Process' },
-  { href: '#skills', label: 'Skills' },
-  { href: '#faq', label: 'FAQ' },
-  { href: '#contact', label: 'Contact' },
+const links: { href: string; label: Tr }[] = [
+  { href: '#home', label: { en: 'Home', el: 'Αρχική' } },
+  { href: '#about', label: { en: 'About', el: 'Σχετικά' } },
+  { href: '#services', label: { en: 'Services', el: 'Υπηρεσίες' } },
+  { href: '#process', label: { en: 'Process', el: 'Διαδικασία' } },
+  { href: '#skills', label: { en: 'Skills', el: 'Δεξιότητες' } },
+  { href: '#faq', label: { en: 'FAQ', el: 'Ερωτήσεις' } },
+  { href: '#contact', label: { en: 'Contact', el: 'Επικοινωνία' } },
 ]
 
 export function Navbar() {
+  const { t } = useLang()
   const [open, setOpen] = useState(false)
   const [light, setLight] = useState(false)
   const [active, setActive] = useState('#home')
@@ -45,11 +47,12 @@ export function Navbar() {
           {links.map((l) => (
             <li key={l.href}>
               <a href={l.href} className={active === l.href ? 'active' : ''} onClick={() => setOpen(false)}>
-                {l.label}
+                {t(l.label)}
               </a>
             </li>
           ))}
         </ul>
+        <LangSwitch />
         <button className="icon-btn" onClick={toggleTheme} aria-label="Toggle theme">
           <i className={`fa-solid ${light ? 'fa-sun' : 'fa-moon'}`} style={{ color: light ? '#f59e0b' : undefined }} />
         </button>

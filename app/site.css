@@ -297,3 +297,11 @@ html.light .map-wrap iframe { filter: none; }
   .section { padding: 80px 6%; }
   .footer-top { justify-content: center; text-align: center; }
 }
+
+/* LANGUAGE SWITCH */
+.lang-switch { display: flex; gap: 4px; padding: 4px; border-radius: 12px; background: var(--bg-card); border: 1px solid var(--border); height: 42px; align-items: center; }
+.lang-btn { width: 34px; height: 32px; border-radius: 8px; border: 2px solid transparent; background: transparent; cursor: pointer; display: flex; align-items: center; justify-content: center; opacity: 0.5; transition: var(--transition); padding: 0; }
+.lang-btn img { width: 22px; height: 16px; object-fit: cover; border-radius: 3px; display: block; }
+.lang-btn:hover { opacity: 0.9; }
+.lang-btn.active { opacity: 1; border-color: transparent; background-image: linear-gradient(var(--bg-card), var(--bg-card)), var(--accent-gradient); background-origin: border-box; background-clip: padding-box, border-box; }
+@media (max-width: 900px) { .nav-right { gap: 0.55rem; } }
