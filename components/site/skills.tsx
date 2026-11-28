@@ -3,7 +3,7 @@
 import { useLang, type Tr } from './lang'
 
 const timeline: { date: Tr; title: Tr; text: Tr }[] = [
-  { date: { en: '2021 - PRESENT', el: '2021 - ΣΗΜΕΡΑ' }, title: { en: 'IHU Thessaloniki', el: 'ΔΙΠΑΕ Θεσσαλονίκης' }, text: { en: 'Informatics and Electronic Systems Engineering.', el: 'Μηχανικών Πληροφορικής και Ηλεκτρονικών Συστημάτων.' } },
+  { date: { en: '2018', el: '2018' }, title: { en: 'IHU Thessaloniki', el: 'ΔΙΠΑΕ Θεσσαλονίκης' }, text: { en: 'Informatics and Electronic Systems Engineering.', el: 'Μηχανικών Πληροφορικής και Ηλεκτρονικών Συστημάτων.' } },
   { date: { en: 'ONGOING', el: 'ΣΥΝΕΧΙΖΕΤΑΙ' }, title: { en: 'Full Stack Developer', el: 'Full Stack Developer' }, text: { en: 'Self-taught mastery in modern JavaScript frameworks and web technologies.', el: 'Αυτοδίδακτη εξειδίκευση σε σύγχρονα JavaScript frameworks και web τεχνολογίες.' } },
   { date: { en: 'FREELANCE', el: 'FREELANCE' }, title: { en: 'Web Developer', el: 'Web Developer' }, text: { en: 'Websites, e-shops and custom applications for small businesses.', el: 'Ιστοσελίδες, e-shops και προσαρμοσμένες εφαρμογές για μικρές επιχειρήσεις.' } },
 ]

@@ -45,7 +45,7 @@ export function About() {
           <div className="platform-grid">
             {platforms.map((p) => (
               <a key={p.label} href={p.href} target="_blank" rel="noopener noreferrer" className="platform-card">
-                <i className={`${p.icon} grad-text`} />
+                <Icon c={`${p.icon} grad-text`} />
                 {p.label}
               </a>
             ))}

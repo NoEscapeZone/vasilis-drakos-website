@@ -61,7 +61,7 @@ export function Services() {
           <article key={s.title.en} className="card reveal">
             {s.isNew && <span className="tag-new">{t({ en: 'NEW', el: 'ΝΕΟ' })}</span>}
             <div className="card-img"><Image src={u(s.img)} alt={t(s.title)} fill sizes="(max-width: 700px) 100vw, (max-width: 1100px) 50vw, 33vw" /></div>
-            <div className="card-icon"><i className={`fa-solid ${s.icon}`} /></div>
+            <div className="card-icon"><Icon c={s.icon} /></div>
             <div className="card-body">
               <h3>{t(s.title)}</h3>
               <p>{t(s.text)}</p>
