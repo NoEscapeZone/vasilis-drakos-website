@@ -18,7 +18,7 @@ export function Footer() {
           <a href="#contact">{t({ en: 'Contact', el: 'Επικοινωνία' })}</a>
         </nav>
       </div>
-      <p className="footer-bottom">Copyright Vasilis Drakos {new Date().getFullYear()} &copy; - Software Solutions</p>
+      <p className="footer-bottom">Copyright Vasilis Drakos {new Date().getFullYear()} &copy;</p>
     </footer>
   )
 }
