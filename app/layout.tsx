@@ -1,6 +1,7 @@
 import { Analytics } from '@vercel/analytics/next'
 import type { Metadata, Viewport } from 'next'
 import { Manrope } from 'next/font/google'
+import Script from 'next/script'
 import { LangProvider } from '@/components/site/lang'
 import { site, siteUrl } from '@/lib/site'
 import './globals.css'
@@ -82,6 +83,13 @@ export default function RootLayout({
         </svg>
         <a href="#about" className="skip-link">Skip to content</a>
         <LangProvider>{children}</LangProvider>
+        <Script id="google-analytics-init" strategy="afterInteractive">
+          {`window.dataLayer = window.dataLayer || []; function gtag(){window.dataLayer.push(arguments);} gtag('js', new Date()); gtag('config', 'G-MW5F5RQBE0');`}
+        </Script>
+        <Script
+          src="https://www.googletagmanager.com/gtag/js?id=G-MW5F5RQBE0"
+          strategy="afterInteractive"
+        />
         {process.env.NODE_ENV === 'production' && <Analytics />}
       </body>
     </html>
