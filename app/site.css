@@ -302,11 +302,12 @@ html:not(.light) .footer-logo { filter: none; }
   body.site .nav-links {
     position: fixed; right: -100%; top: 0; bottom: 0; width: 100%; height: 100dvh; background: var(--bg-dark);
     flex-direction: column; justify-content: flex-start; align-items: center; gap: 1.9rem;
-    padding-top: calc(170px + env(safe-area-inset-top, 0px)); transition: right 0.5s cubic-bezier(0.22, 1, 0.36, 1), visibility 0s linear 0.5s; z-index: -1;
-    visibility: hidden;
+  padding-top: calc(170px + env(safe-area-inset-top, 0px)); transition: right 0.5s cubic-bezier(0.22, 1, 0.36, 1), visibility 0s linear 0.5s; z-index: 1;
+  visibility: hidden;
   }
-  body.site .nav-links.open { right: 0; visibility: visible; transition-delay: 0s; }
-  .nav-links a { font-size: 1.5rem; padding: 6px 12px; }
+body.site .nav-links.open { right: 0; visibility: visible; transition-delay: 0s; }
+  .nav > a, .nav-right > .lang-switch, .nav-right > .icon-btn { position: relative; z-index: 2; }
+ .nav-links a { font-size: 1.5rem; padding: 6px 12px; }
   .hero { grid-template-columns: 1fr; text-align: center; padding: 120px max(6%, env(safe-area-inset-left, 0px)) 64px; }
   .hero-lead { margin-inline: auto; }
   .hero-cta, .hero-stats { justify-content: center; }
