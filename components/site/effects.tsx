@@ -1,12 +1,12 @@
 'use client'
 
 import { useEffect, useState } from 'react'
+import { Icon } from './icon'
 
 export function Effects() {
   const [show, setShow] = useState(false)
 
   useEffect(() => {
-    if (localStorage.getItem('theme') === 'light') document.documentElement.classList.add('light')
     const io = new IntersectionObserver(
       (entries) =>
         entries.forEach((e) => {
@@ -32,7 +32,7 @@ export function Effects() {
       aria-label="Back to top"
       onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
     >
-      <i className="fa-solid fa-arrow-up" />
+      <Icon c="fa-solid fa-arrow-up" />
     </button>
   )
 }
