@@ -1,4 +1,4 @@
-export const siteUrl = 'https://vasilisdrakos.netlify.app'
+export const siteUrl = 'https://vasilisdrakos.gr'
 
 export const site = {
   name: 'Vasilis Drakos',
